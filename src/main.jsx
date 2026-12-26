@@ -1,143 +1,30 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { earlierProjects, featuredProjects } from "./projects";
+import { ResearchDesk } from "./ResearchDesk";
+import { ProfilePhotos, ProfilePortrait } from "./ProfilePhotos";
+import { ProjectExhibit, projectExhibits } from "./Exhibit";
+import { CurriculumVitae } from "./CurriculumVitae";
 import "./styles.css";
 
-const projects = [
-  {
-    slug: "lumaskin",
-    title: "LumaSkin",
-    eyebrow: "Digital health · Product & UX",
-    summary: "A guided, multi-channel skin monitoring experience for consistent at-home follow-up.",
-    cover: "/assets/lumaskin-cover.jpg",
-    year: "2026",
-    role: "Research, product concept, user flow, UI and interactive prototype",
-    theme: "aqua",
-    overview:
-      "LumaSkin combines a smartphone attachment with a companion app to capture comparable skin images across visible and optical channels. The experience helps people follow changes over time and prepare clearer evidence for a clinical conversation.",
-    challenge:
-      "Ordinary smartphone photos vary in lighting, framing and scale. Professional multi-spectral equipment is costly and difficult to use for frequent home follow-up.",
-    insight:
-      "The design prioritizes controlled capture before analysis. A guided workflow supports attachment setup, multi-channel capture, quality checks and a longitudinal report.",
-    detail:
-      "The project responds to three connected gaps: the long-term burden of acne scarring, the cost and limited accessibility of clinical multi-spectral equipment, and the inconsistency of ordinary smartphone photographs. LumaSkin combines a compact optical attachment with a guided app workflow so people can capture the same region under comparable conditions, review change across multiple optical indicators, and prepare a clearer trend report for consultation.",
-    images: [
-      { src: "/assets/lumaskin-01.png", alt: "LumaSkin multi-channel optical skin monitoring project board" },
-      { src: "/assets/lumaskin-02.png", alt: "LumaSkin controlled imaging approach and app interface project board" },
-    ],
-    next:
-      "The current prototype has not undergone formal usability testing. A next step is to evaluate setup clarity, scan completion and trust in the resulting report with target users.",
-    external: { label: "Open prototype", href: "https://lumaskin-puce.vercel.app/" },
-  },
-  {
-    slug: "active-footrest",
-    title: "Active Footrest",
-    eyebrow: "Mobility experience · Product interaction",
-    summary: "An interactive footrest system that supports movement and in-flight entertainment in long-haul economy class.",
-    cover: "/assets/active-footrest-01.png",
-    year: "2026",
-    role: "User research, product structure, interaction system, rendering and interface concept",
-    theme: "blue",
-    overview:
-      "Active Footrest transforms a passive support component into an interactive surface for lower-limb movement during long-haul flights.",
-    challenge:
-      "Economy passengers remain seated for long periods with limited room for posture changes and lower-limb movement.",
-    insight:
-      "Pressure sensing connects simple foot and ankle movements with an in-flight entertainment experience while retaining passive support.",
-    detail:
-      "The concept combines a supportive footrest, pressure-sensing interaction zones and in-flight entertainment to encourage subtle lower-limb movement without requiring passengers to leave their seats.",
-    images: [
-      { src: "/assets/active-footrest-01.png", alt: "Active Footrest research and medical evidence project board" },
-      { src: "/assets/active-footrest-02.png", alt: "Active Footrest stakeholder analysis and design definition project board" },
-      { src: "/assets/active-footrest-03.png", alt: "Active Footrest product structure and dimensions project board" },
-      { src: "/assets/active-footrest-04.png", alt: "Active Footrest key features and interaction modes project board" },
-    ],
-    next:
-      "The concept defines an integrated physical and digital interaction system for long-haul economy seating.",
-  },
-  {
-    slug: "buffer-zone",
-    title: "Buffer Zone",
-    eyebrow: "Healthcare experience · Individual project",
-    summary: "A psycho-spatial waiting concept for family members of critically ill patients.",
-    cover: "/assets/buffer-zone-cover.jpg",
-    year: "2025",
-    role: "Literature review, interviews, user analysis, concept and interaction workflow",
-    theme: "violet",
-    overview:
-      "Buffer Zone explores the waiting experience of family members who live with uncertainty, information gaps and a prolonged loss of control while a loved one receives critical care.",
-    challenge:
-      "Clinical waiting areas are often treated as circulation and seating. For secondary patients, they can intensify helplessness, sensory overload and anxiety.",
-    insight:
-      "Interviews and literature research pointed to three design needs: calming ambient support, clearer information and embodied interaction that restores a small sense of agency.",
-    detail:
-      "Based on literature review and semi-structured interviews, Buffer Zone reframes relatives in critical-care waiting areas as “secondary patients” affected by uncertainty, sensory overload and loss of agency. The concept brings together calm ambient feedback, more legible updates and simple embodied interactions to support emotional regulation while respecting the sensitivity and privacy of a clinical setting.",
-    images: [
-      { src: "/assets/buffer-zone-full.png", alt: "Complete Buffer Zone research and interaction design project board" },
-    ],
-    next:
-      "This individual concept has not been prototype-tested. Future work should validate comfort, privacy and emotional appropriateness with family members and clinical staff.",
-  },
-  {
-    slug: "lattice-plus",
-    title: "Lattice Plus",
-    eyebrow: "Rehabilitation · Product interaction",
-    summary: "A wearable muscle recovery system combining modular massage and electrical stimulation.",
-    cover: "/assets/lattice-cover.jpg",
-    year: "2025",
-    role: "Research, product structure, interaction concept, rendering and app UI",
-    theme: "blue",
-    overview:
-      "Lattice Plus supports post-operative, older and long-term bedridden users through a modular wearable system designed for safer and more accessible active recovery.",
-    challenge:
-      "Home rehabilitation often depends on repeated manual assistance, while professional resources are unevenly distributed and difficult to sustain over time.",
-    insight:
-      "A distributed module layout adapts to different body areas. Magnetic fluid massage and EMS create complementary recovery modes, while the app coordinates setup and sessions.",
-    detail:
-      "Lattice Plus addresses the fragile transition from hospital rehabilitation to sustained recovery at home. Its distributed wearable modules adapt to different body areas and combine magnetic-fluid massage with electrical muscle stimulation, while a companion interface coordinates setup and treatment sessions. The system is designed to make repeated training easier to access for post-operative, older and long-term bedridden users.",
-    images: [
-      { src: "/assets/lattice-plus-full.png", alt: "Complete Lattice Plus wearable rehabilitation system project board" },
-    ],
-    next:
-      "The project received first prize in the Shanghai University Student Industrial Design Competition. The utility-model patent application is under review.",
-  },
-  {
-    slug: "lasermorph",
-    title: "LaserMorph",
-    eyebrow: "HCI research · Digital fabrication",
-    summary: "A fabrication method that encodes reversible 3D forms into compressed cellulose sheets.",
-    cover: "/assets/lasermorph-cover.jpg",
-    year: "2026",
-    role: "Material and laser testing, modeling tools, visual system and educational platform",
-    theme: "orange",
-    overview:
-      "LaserMorph turns planar laser patterning into rapid volumetric formation. Controlled ablation stores geometric intent in compressed cellulose, which expands into a programmed 3D form when hydrated.",
-    challenge:
-      "Laser fabrication is widely used for cutting and engraving, but offers limited support for generating continuous, reversible volumetric forms from a flat input.",
-    insight:
-      "The project links material calibration, process planning, laser encoding and water activation in an end-to-end workflow. A Rhino and Grasshopper tool makes the non-linear behavior more accessible to designers.",
-    detail:
-      "LaserMorph treats laser processing as a way to encode latent volume rather than only remove material. Controlled ablation produces depth differences in compressed cellulose sponge; hydration releases the stored volume and turns the flat sheet into a continuous 3D form. After drying, the material can be thermally recompressed and activated again. Material calibration and a Rhino-Grasshopper workflow make this non-linear process controllable for rapid prototyping, tangible interfaces and compact deployment.",
-    images: [
-      { src: "/assets/lasermorph-01.png", alt: "LaserMorph material and mechanism project board" },
-      { src: "/assets/lasermorph-02.png", alt: "LaserMorph workflow and design space project board" },
-      { src: "/assets/lasermorph-03.png", alt: "LaserMorph design tool and educational platform project board" },
-      { src: "/assets/lasermorph-04.png", alt: "LaserMorph applications project board" },
-    ],
-    next:
-      "LaserMorph was accepted to UIST 2026. The work demonstrates applications in rapid prototyping, compact deployment and tangible interaction.",
-    external: { label: "Visit project site", href: "https://lasermorphweb.github.io/" },
-  },
-];
+const projects = [...featuredProjects, ...earlierProjects];
+const emailAddress = "giselleqinxm@tongji.edu.cn";
+const email = `mailto:${emailAddress}`;
+const fullName = "Xuemeng Qin";
+const institution = "Tongji University College of Design and Innovation";
+const projectLink = (project) => `#/project/${project.slug}`;
+const indexLabel = (index) => String(index + 1).padStart(2, "0");
 
 function useHashRoute() {
   const readRoute = () => window.location.hash.replace(/^#\/?/, "") || "home";
   const [route, setRoute] = useState(readRoute);
 
   useEffect(() => {
-    const onChange = () => {
+    function onChange() {
       setRoute(readRoute());
       window.scrollTo({ top: 0, behavior: "instant" });
-    };
+    }
+
     window.addEventListener("hashchange", onChange);
     return () => window.removeEventListener("hashchange", onChange);
   }, []);
@@ -145,183 +32,306 @@ function useHashRoute() {
   return route;
 }
 
-function ThemeButton() {
-  const [dark, setDark] = useState(() => {
-    const stored = localStorage.getItem("theme");
-    return stored ? stored === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
-  });
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = dark ? "dark" : "light";
-    localStorage.setItem("theme", dark ? "dark" : "light");
-  }, [dark]);
+function Header({ route }) {
+  const workActive = route === "work" || route.startsWith("project/");
 
   return (
-    <button className="theme-button" type="button" onClick={() => setDark((value) => !value)}>
-      {dark ? "Light" : "Dark"}
-    </button>
+    <header className="site-header">
+      <div className="shell header-inner">
+        <a className="wordmark" href="#/" aria-current={route === "home" ? "page" : undefined}>{fullName}</a>
+        <nav aria-label="Primary navigation">
+          <a href="#/work" aria-current={workActive ? (route === "work" ? "page" : "location") : undefined}>Work</a>
+          <a href="#/about" aria-current={route === "about" ? "page" : undefined}>About</a>
+          <a href="#/about/cv" aria-current={route === "about/cv" ? "location" : undefined}>CV</a>
+        </nav>
+      </div>
+      <div className="scroll-progress" aria-hidden="true" />
+    </header>
   );
 }
 
-function Header() {
+function Reveal({ children, className = "", trackEntry = false }) {
+  const element = useRef(null);
+
+  useEffect(() => {
+    const node = element.current;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    if (motion.matches || !("IntersectionObserver" in window) ||
+      (!trackEntry && node.getBoundingClientRect().top < window.innerHeight)) return;
+
+    node.dataset.reveal = "waiting";
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      node.dataset.reveal = "shown";
+      observer.disconnect();
+    }, { threshold: 0.13 });
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [trackEntry]);
+
+  return <div ref={element} className={`reveal ${className}`}>{children}</div>;
+}
+
+function ProjectIndex() {
+  const [active, setActive] = useState(0);
+  const preview = featuredProjects[active];
+
   return (
-    <header className="site-header">
-      <a className="wordmark" href="#/">Giselle Qin</a>
-      <nav aria-label="Primary navigation">
-        <a href="#/work">Work</a>
-        <a href="#/about">About</a>
-        <a href="mailto:giselleqinym@tongji.edu.cn">Email</a>
-        <ThemeButton />
-      </nav>
-    </header>
+    <section className="project-index shell work-index" id="work" aria-labelledby="work-title">
+      <div className="index-heading">
+        <h1 id="work-title">Selected projects</h1>
+        <span className="mono index-count">{indexLabel(featuredProjects.length - 1)} projects <span aria-hidden="true">↘</span></span>
+      </div>
+      <div className="index-layout">
+        <ul className="project-list">
+          {featuredProjects.map((project, index) => (
+            <li key={project.slug}>
+              <a className="project-row" href={projectLink(project)} data-preview={index === active} onPointerEnter={() => setActive(index)} onFocus={() => setActive(index)}>
+                <img className="row-image" src={project.cover} alt="" loading="lazy" />
+                <span className="row-index mono">{indexLabel(index)}</span>
+                <span className="row-title">{project.title}<small>{project.eyebrow}</small></span>
+                <span className="row-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div className="preview" aria-hidden="true">
+          <div className="preview-window">
+            {featuredProjects.map((project, index) => (
+              <img src={project.cover} key={project.slug} alt="" data-preview={index === active} loading={index === 0 ? "eager" : "lazy"} />
+            ))}
+          </div>
+          <div className="preview-caption" key={preview.slug}>
+            <p>{preview.summary}</p>
+            <span className="mono">{preview.year}</span>
+          </div>
+        </div>
+      </div>
+      <details className="earlier-work">
+        <summary>Earlier projects</summary>
+        <ul>
+          {earlierProjects.map((project) => (
+            <li key={project.slug}><a className="text-link" href={projectLink(project)}>{project.title}</a></li>
+          ))}
+        </ul>
+      </details>
+    </section>
   );
 }
 
 function Footer() {
   return (
-    <footer className="site-footer">
-      <p>Open to UX and product design opportunities from September 2026.</p>
-      <div>
-        <a href="mailto:giselleqinym@tongji.edu.cn">Email</a>
-        <a href="https://github.com/giselleqin" target="_blank" rel="noreferrer">GitHub</a>
+    <footer className="site-footer shell">
+      <div className="footer-identity">
+        <strong>{fullName}</strong>
+        <span>{institution}</span>
       </div>
-      <small>© 2026 Giselle Qin</small>
+      <nav aria-label="Academic links">
+        <a href={email}>Email</a>
+        <a href="#/about/cv">CV</a>
+        <a href="https://github.com/giselleqin" target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
     </footer>
   );
 }
 
-function ProjectCard({ project, featured = false }) {
+function Profile() {
   return (
-    <a className={`project-card ${featured ? "project-card-featured" : ""}`} href={`#/project/${project.slug}`}>
-      <div className="project-image-wrap">
-        <img src={project.cover} alt="" loading={featured ? "eager" : "lazy"} />
-      </div>
-      <div className="project-card-copy">
-        <p>{project.eyebrow}</p>
-        <h3>{project.title}</h3>
-        <span>{project.summary}</span>
-      </div>
-    </a>
+    <section className="profile shell" aria-labelledby="profile-title">
+      <Reveal className="profile-inner">
+        <div className="profile-copy">
+          <p className="mono section-label">Research interests</p>
+          <h2 id="profile-title">Material and embodied interaction</h2>
+          <p>I study Product Design at Tongji University. My projects ask how materials, touch, and physical environments shape the way people interact with technology.</p>
+          <a className="text-link" href="#/about">About my research <span aria-hidden="true">↗</span></a>
+        </div>
+        <ProfilePortrait loading="lazy" />
+      </Reveal>
+      <ProfileGallery />
+    </section>
+  );
+}
+
+function ProfileGallery() {
+  return (
+    <section className="profile-gallery" aria-labelledby="profile-gallery-title">
+      <h2 id="profile-gallery-title">Work in the field</h2>
+      <Reveal trackEntry>
+        <ProfilePhotos />
+      </Reveal>
+    </section>
   );
 }
 
 function HomePage() {
   return (
-    <>
-      <main>
-        <section className="hero shell">
-          <div className="hero-copy">
-            <p className="hero-intro">Product & UX Designer</p>
-            <h1>Clarity for complex experiences.</h1>
-            <p>
-              Tongji University product design student working across digital health, physical interaction and emerging technologies.
-            </p>
-            <a className="text-link" href="#/work">View work <span aria-hidden="true">↘</span></a>
-          </div>
-          <a className="hero-visual" href="#/project/lumaskin" aria-label="Open the LumaSkin case study">
-            <img src="/assets/lumaskin-hero.jpg" alt="LumaSkin multi-channel optical skin monitoring system" />
-            <span>LumaSkin, 2026</span>
-          </a>
-        </section>
-
-        <section className="selected-work shell" id="work">
-          <div className="section-heading">
-            <h2>Selected work</h2>
-            <p>Research-led projects spanning screens, products and material systems.</p>
-          </div>
-          <div className="project-grid">
-            {projects.map((project, index) => (
-              <ProjectCard key={project.slug} project={project} featured={index === 0 || index === 3} />
-            ))}
-          </div>
-        </section>
-
-        <section className="profile-strip shell">
-          <div className="profile-photo"><img src="/assets/portrait.jpg" alt="Portrait of Giselle Qin" /></div>
-          <div>
-            <h2>Designing between research and making.</h2>
-            <p>
-              I am a Product Design student at Tongji University College of Design and Innovation. My practice moves between user research, interface design, physical prototyping and computational fabrication.
-            </p>
-            <a className="text-link" href="#/about">About me <span aria-hidden="true">↘</span></a>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
-  );
-}
-
-function WorkPage() {
-  return (
-    <main className="shell inner-page work-page">
-      <header className="page-lead">
-        <p>Selected work</p>
-        <h1>Four ways of turning uncertainty into something people can use.</h1>
-      </header>
-      <div className="work-list">
-        {projects.map((project, index) => <ProjectCard key={project.slug} project={project} featured={index % 3 === 0} />)}
-      </div>
-      <Footer />
+    <main id="main-content" tabIndex={-1}>
+      <ResearchDesk projects={featuredProjects} />
+      <Profile />
     </main>
   );
 }
 
 function AboutPage() {
   return (
-    <main className="shell inner-page about-page">
-      <header className="document-page-header">
-        <p>About</p>
-        <h1>Resume</h1>
+    <main className="shell about-page route-enter" id="main-content" tabIndex={-1}>
+      <header className="about-lead">
+        <div>
+          <h1>{fullName}</h1>
+          <p>I study Product Design at {institution}. My work spans human–computer interaction, programmable materials, and the design of tangible and affective experiences.</p>
+          <a className="text-link" href={email}>{emailAddress}</a>
+        </div>
+        <ProfilePortrait />
       </header>
-      <img className="resume-sheet" src="/assets/resume-light.png" alt="Giselle Qin resume" />
-      <Footer />
+      <section className="academic-details" aria-label="Research interests and education">
+        <div>
+          <h2>Research interests</h2>
+          <ul>
+            <li>Programmable materials and personal fabrication</li>
+            <li>Tangible and embodied interaction</li>
+            <li>Affective interaction in healthcare</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Education</h2>
+          <p>Product Design</p>
+          <p>{institution}</p>
+        </div>
+      </section>
+      <ProfileGallery />
+      <CurriculumVitae />
     </main>
   );
 }
 
-function ProjectPage({ project }) {
+function ProjectFilm({ project }) {
   return (
-    <main className={`project-page theme-${project.theme}`}>
-      <section className="project-document-header shell">
-        <a className="back-link" href="#/work">← All work</a>
-        <div className="project-title-row">
-          <div>
-            <p>{project.eyebrow}</p>
-            <h1>{project.title}</h1>
-          </div>
+    <section className="project-film shell" aria-labelledby="film-title">
+      <div className="film-heading">
+        <h2 id="film-title">Project film</h2>
+        <a href={`https://youtu.be/${project.video}`} target="_blank" rel="noreferrer" className="text-link">Open on YouTube <span aria-hidden="true">↗</span></a>
+      </div>
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${project.video}?rel=0`}
+        title={`${project.title} project film`}
+        loading="lazy"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowFullScreen
+      />
+    </section>
+  );
+}
+
+function ProjectBoards({ project }) {
+  return (
+    <section className="project-boards" aria-label="Project documentation">
+      {project.images.map((image) => (
+        <a key={image.src} href={image.src} target="_blank" rel="noreferrer" aria-label={`Open full size: ${image.alt}`}>
+          <img
+            src={image.src}
+            srcSet={image.srcSet}
+            sizes={image.srcSet ? "100vw" : undefined}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+      ))}
+    </section>
+  );
+}
+
+function ProjectPage({ project }) {
+  const collection = featuredProjects.includes(project) ? featuredProjects : earlierProjects;
+  const next = collection[(collection.indexOf(project) + 1) % collection.length];
+  const exhibitTitle = projectExhibits[project.slug];
+
+  return (
+    <main className="project-page route-enter" id="main-content" tabIndex={-1}>
+      {exhibitTitle && <ProjectExhibit project={project} title={exhibitTitle} />}
+      <section className="case-header shell">
+        <a className="text-link back-link" href="#/work"><span aria-hidden="true">←</span> All projects</a>
+        <p className="mono section-label">{project.eyebrow}</p>
+        <h1>{project.title}</h1>
+        <div className="case-deck">
           <p>{project.summary}</p>
+          {project.year && <span className="mono">{project.year}</span>}
         </div>
       </section>
-
-      <section className="full-page-gallery" aria-label={`${project.title} project boards`}>
-        {project.images.map((image, index) => (
-          <figure key={image.src}>
-            <img src={image.src} alt={image.alt} loading={index === 0 ? "eager" : "lazy"} />
-          </figure>
-        ))}
+      {!exhibitTitle && <div className="case-cover" data-slug={project.slug}><img src={project.cover} alt="" fetchPriority="high" /></div>}
+      <section className="case-overview shell" aria-labelledby="overview-title">
+        <Reveal className="overview-layout">
+          <div>
+            <h2 id="overview-title">Overview</h2>
+            <p>{project.overview}</p>
+            <div className="case-role"><span className="mono">My contribution</span><p>{project.role}</p></div>
+            {project.external && <a className="text-link" href={project.external.href} target="_blank" rel="noreferrer">{project.external.label} <span aria-hidden="true">↗</span></a>}
+          </div>
+          <div className="case-notes">
+            <h3>Research context</h3><p>{project.challenge}</p>
+            <h3>Approach</h3><p>{project.insight}</p>
+          </div>
+        </Reveal>
       </section>
-
-      <Footer />
+      {project.video && <ProjectFilm project={project} />}
+      <ProjectBoards project={project} />
+      <div className="shell case-end">
+        <a className="next-project" href={projectLink(next)}>
+          <span className="mono">Next project</span>
+          <strong>{next.title}</strong>
+          <span className="next-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
     </main>
   );
 }
 
 function App() {
   const route = useHashRoute();
-  const project = useMemo(() => {
-    if (!route.startsWith("project/")) return null;
-    return projects.find((item) => item.slug === route.split("/")[1]);
+  const previousRoute = useRef(route);
+  const project = projects.find((item) => route === `project/${item.slug}`);
+  const about = route === "about" || route === "about/cv";
+  const page = project || route === "work" || about ? route : "home";
+  const pageTitle = project?.title ?? (page === "work" ? "Selected projects" : route === "about/cv" ? "CV" : about ? "About" : "");
+
+  useEffect(() => {
+    document.title = pageTitle ? `${pageTitle} | ${fullName}` : `${fullName} | Academic Portfolio`;
+  }, [pageTitle]);
+
+  useEffect(() => {
+    if (route === "about/cv") {
+      const heading = document.getElementById("resume-title");
+      heading?.scrollIntoView({ block: "start" });
+      heading?.focus({ preventScroll: true });
+    } else if (previousRoute.current !== route) {
+      document.getElementById("main-content")?.focus({ preventScroll: true });
+    }
+    previousRoute.current = route;
   }, [route]);
 
   return (
     <>
-      <Header />
-      {project ? <ProjectPage project={project} /> : route === "work" ? <WorkPage /> : route === "about" ? <AboutPage /> : <HomePage />}
+      <a className="skip-link" href="#main-content" onClick={(event) => {
+        event.preventDefault();
+        document.getElementById("main-content")?.focus();
+      }}>Skip to content</a>
+      <Header route={page} />
+      {project ? <ProjectPage key={route} project={project} /> :
+        about ? <AboutPage /> :
+        route === "work" ? <main className="route-enter" id="main-content" tabIndex={-1}><ProjectIndex /></main> :
+        <HomePage />}
+      <Footer />
     </>
   );
 }
 
-createRoot(document.getElementById("root")).render(
+const root = createRoot(document.getElementById("root"));
+if (import.meta.hot) import.meta.hot.dispose(() => root.unmount());
+root.render(
   <React.StrictMode><App /></React.StrictMode>,
 );
