@@ -7,6 +7,7 @@ import { BloomField } from "./BloomField";
 import { ProfilePhotos, ProfilePortrait } from "./ProfilePhotos";
 import { ProjectExhibit, projectExhibits } from "./Exhibit";
 import { CurriculumVitae } from "./CurriculumVitae";
+import { ProjectPublications, Publications } from "./Publications";
 import { isMotionPreview, prefersReducedMotion } from "./motion-preference";
 import "./styles.css";
 
@@ -18,6 +19,10 @@ const email = `mailto:${emailAddress}`;
 const fullName = "Xuemeng Qin";
 const institution = "Tongji University College of Design and Innovation";
 const projectLink = (project) => `#/project/${project.slug}`;
+const aboutSections = {
+  "about/publications": { title: "Publications", heading: "publications-title" },
+  "about/cv": { title: "CV", heading: "resume-title" },
+};
 const indexLabel = (index) => String(index + 1).padStart(2, "0");
 
 function useHashRoute() {
@@ -46,6 +51,7 @@ function Header({ route }) {
         <a className="wordmark" href="#/" aria-current={route === "home" ? "page" : undefined}>{fullName}</a>
         <nav aria-label="Primary navigation">
           <a href="#/work" aria-current={workActive ? (route === "work" ? "page" : "location") : undefined}>Work</a>
+          <a href="#/about/publications" aria-current={route === "about/publications" ? "location" : undefined}>Publications</a>
           <a href="#/about" aria-current={route === "about" ? "page" : undefined}>About</a>
           <a href="#/about/cv" aria-current={route === "about/cv" ? "location" : undefined}>CV</a>
         </nav>
@@ -208,6 +214,7 @@ function AboutPage() {
           <p>{institution}</p>
         </div>
       </section>
+      <Publications />
       <ProfileGallery />
       <CurriculumVitae />
     </main>
@@ -281,6 +288,7 @@ function ProjectPage({ project }) {
             <h2 id="overview-title">Overview</h2>
             <p>{project.overview}</p>
             <div className="case-role"><span className="meta-label">My contribution</span><p>{project.role}</p></div>
+            <ProjectPublications slug={project.slug} />
             {project.external && <a className="text-link" href={project.external.href} target="_blank" rel="noreferrer">{project.external.label} <span aria-hidden="true">↗</span></a>}
           </div>
           <div className="case-notes">
@@ -306,17 +314,17 @@ function App() {
   const route = useHashRoute();
   const previousRoute = useRef(route);
   const project = projects.find((item) => route === `project/${item.slug}`);
-  const about = route === "about" || route === "about/cv";
+  const about = route === "about" || route in aboutSections;
   const page = project || route === "work" || about ? route : "home";
-  const pageTitle = project?.title ?? (page === "work" ? "Selected projects" : route === "about/cv" ? "CV" : about ? "About" : "");
+  const pageTitle = project?.title ?? (page === "work" ? "Selected projects" : about && aboutSections[route] ? aboutSections[route].title : about ? "About" : "");
 
   useEffect(() => {
     document.title = pageTitle ? `${pageTitle} | ${fullName}` : `${fullName} | Academic Portfolio`;
   }, [pageTitle]);
 
   useEffect(() => {
-    if (route === "about/cv") {
-      const heading = document.getElementById("resume-title");
+    if (aboutSections[route]) {
+      const heading = document.getElementById(aboutSections[route].heading);
       heading?.scrollIntoView({ block: "start" });
       heading?.focus({ preventScroll: true });
     } else if (previousRoute.current !== route) {

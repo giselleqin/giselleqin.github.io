@@ -8,7 +8,7 @@ import "./research-desk.css";
 const folderLabels = {
   lasermorph: "Programmable materials",
   "borrowed-growth": "Interactive installation",
-  onda: "Tactile interaction",
+  onda: "Affective interaction",
   "the-7th-pier": "Narrative game",
 };
 
@@ -123,7 +123,7 @@ export function ResearchDesk({ projects }) {
       ) : (
         <div className="desk-closed">
           <h1 className="desk-wordmark" id="desk-heading">
-            <img src="/assets/profile/xuemeng-qin-wordmark.svg" width="1768" height="890" alt="Xuemeng Qin" fetchPriority="high" />
+            <img src="/assets/profile/xuemeng-qin-wordmark.webp" width="1768" height="890" alt="Xuemeng Qin" fetchPriority="high" />
           </h1>
           <p className="desk-intro">I’m a product design student at Tongji University, working across materials and interaction design.</p>
           <figure className="desk-photo">

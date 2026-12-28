@@ -45,7 +45,7 @@ export const experience = [
           "Investigated laser-programmed, water-triggered morphing of compressed cellulose sponge through material testing, parameter comparison, and fabrication calibration.",
           "Developed eight functional prototypes, exploring cutting strategies, complex geometries, and practical applications of the fabrication method.",
           "Independently conducted a user study involving 17 participants and translated the findings into a distributed fabrication service system with an interactive online platform prototype.",
-          "Co-authored a poster paper published at UIST 2026 (third author) and contributed to a full paper currently under revision for CHI 2027. ",
+          "Co-authored a poster paper published at UIST 2026 (third author) and contributed to a full paper accepted to CHI 2027.",
           "Selected as a finalist in the Conceptual Design Group of the 2026 Design Intelligence Award (DIA)."
         ],
         "context": "Shape-Changing Materials & Digital Fabrication Research · Student Researcher",
