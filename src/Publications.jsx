@@ -1,5 +1,5 @@
 import React from "react";
-import { publications } from "./publications";
+import { publications } from "./publications.js";
 import "./publications.css";
 
 const me = "Xuemeng Qin";

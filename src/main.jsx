@@ -7,7 +7,7 @@ import { BloomField } from "./BloomField";
 import { ProfilePhotos, ProfilePortrait } from "./ProfilePhotos";
 import { ProjectExhibit, projectExhibits } from "./Exhibit";
 import { CurriculumVitae } from "./CurriculumVitae";
-import { ProjectPublications, Publications } from "./Publications";
+import { ProjectPublications, Publications } from "./Publications.jsx";
 import { isMotionPreview, prefersReducedMotion } from "./motion-preference";
 import "./styles.css";
 
