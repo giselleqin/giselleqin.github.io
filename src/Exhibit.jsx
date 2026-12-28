@@ -27,54 +27,64 @@ export function MaterialExhibit() {
     video.current.pause();
   }
 
-  const phase = position < .65 ? "Dry sample" : position < 4.8 ? "Water activation" : "Expanded structure";
-
   return (
     <div className="material-scene">
-      <video
-        ref={video}
-        className="material-footage"
-        src="/assets/exhibits/lasermorph-city.mp4"
-        poster="/assets/exhibits/lasermorph-city.jpg"
-        preload="metadata" muted playsInline
+      <div
+        className="material-screen"
         onPointerEnter={(event) => {
           if (event.pointerType === "mouse" && !playbackBlocked && !error) play();
         }}
         onPointerLeave={(event) => {
           if (event.pointerType === "mouse") pause();
         }}
-        onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
-        onTimeUpdate={(event) => setPosition(event.currentTarget.currentTime)}
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onEnded={() => setPlaying(false)}
-        onError={() => setError(true)}
-      />
-      <div className="exhibit-controls material-controls">
-        <div className="scene-readout">
-          <span>{phase}</span>
-          <time>{position.toFixed(1)} s</time>
-        </div>
-        <label className="exhibit-slider">
-          <span>Footage timeline</span>
-          <input type="range" min="0" max={duration || 1} step="0.01" value={position}
-            disabled={!duration || error} onChange={(event) => {
+      >
+        <video
+          ref={video}
+          className="material-footage"
+          src="/assets/exhibits/lasermorph-city.mp4"
+          poster="/assets/exhibits/lasermorph-city.jpg"
+          preload="metadata" muted playsInline
+          onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
+          onTimeUpdate={(event) => setPosition(event.currentTarget.currentTime)}
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+          onEnded={() => setPlaying(false)}
+          onError={() => setError(true)}
+        />
+        <button
+          type="button"
+          className="material-surface-button"
+          aria-label={playing ? "Pause LaserMorph footage" : "Play LaserMorph footage"}
+          disabled={error}
+          onClick={(event) => {
+            const fromMouse = event.nativeEvent.pointerType === "mouse";
+            if (fromMouse && event.detail !== 0 && !playbackBlocked) return;
+            if (video.current.paused) play();
+            else pause();
+          }}
+        />
+      </div>
+      <div className="material-controls">
+        {error ? (
+          <a href="/assets/exhibits/lasermorph-city.mp4">Open the clip</a>
+        ) : (
+          <input
+            className="material-timeline"
+            type="range"
+            aria-label="LaserMorph footage position"
+            min="0"
+            max={duration || 1}
+            step="0.01"
+            value={position}
+            disabled={!duration}
+            style={{ "--footage-progress": `${duration ? position / duration * 100 : 0}%` }}
+            onChange={(event) => {
               pause();
               setPosition(event.currentTarget.valueAsNumber);
               video.current.currentTime = event.currentTarget.valueAsNumber;
-            }} />
-        </label>
-        <button
-          type="button"
-          className="material-playback"
-          data-blocked={playbackBlocked}
-          disabled={error}
-          onClick={() => video.current.paused ? play() : pause()}
-        >
-          {playing ? "Pause" : "Play"}
-        </button>
-        {error && <p role="status">The footage could not load. <a href="/assets/exhibits/lasermorph-city.mp4">Open the clip</a></p>}
-        <p className="exhibit-note material-hover-note" hidden={playbackBlocked}>Hover over the footage to play. Move away to pause.</p>
+            }}
+          />
+        )}
       </div>
     </div>
   );
@@ -86,7 +96,7 @@ const TARGET = 1427;
 const START = 1453;
 const TICK_PIXELS = 8;
 
-function ReceiverExhibit({ cover }) {
+export function ReceiverExhibit({ cover }) {
   const [frequency, setFrequency] = useState(START);
   const [locked, setLocked] = useState(false);
   const drag = useRef(null);

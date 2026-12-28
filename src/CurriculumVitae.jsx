@@ -1,6 +1,7 @@
 import React from "react";
 import { experience, honors, skills } from "./cv-data";
 import { earlierProjects, featuredProjects } from "./projects";
+import { PrintField } from "./PrintField";
 
 const highlights = [
   {
@@ -53,7 +54,10 @@ export function CurriculumVitae() {
 
   return (
     <section className="cv" aria-labelledby="resume-title">
-      <h2 id="resume-title" tabIndex={-1}>Curriculum vitae</h2>
+      <div className="cv-heading">
+        <h2 id="resume-title" tabIndex={-1}>Curriculum vitae</h2>
+        <PrintField variant="edge" tone="light" />
+      </div>
       <div className="cv-gallery" aria-label="Selected project documentation">
         {highlights.map((item) => (
           <a href={`#/project/${item.project}`} key={item.project}>

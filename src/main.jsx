@@ -2,10 +2,15 @@ import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { earlierProjects, featuredProjects } from "./projects";
 import { ResearchDesk } from "./ResearchDesk";
+import { PrintField } from "./PrintField";
+import { BloomField } from "./BloomField";
 import { ProfilePhotos, ProfilePortrait } from "./ProfilePhotos";
 import { ProjectExhibit, projectExhibits } from "./Exhibit";
 import { CurriculumVitae } from "./CurriculumVitae";
+import { isMotionPreview, prefersReducedMotion } from "./motion-preference";
 import "./styles.css";
+
+document.documentElement.toggleAttribute("data-motion-preview", isMotionPreview);
 
 const projects = [...featuredProjects, ...earlierProjects];
 const emailAddress = "giselleqinxm@tongji.edu.cn";
@@ -46,6 +51,7 @@ function Header({ route }) {
         </nav>
       </div>
       <div className="scroll-progress" aria-hidden="true" />
+      <div className="route-print-pass" key={route} aria-hidden="true"><i /><i /><i /></div>
     </header>
   );
 }
@@ -55,9 +61,7 @@ function Reveal({ children, className = "", trackEntry = false }) {
 
   useEffect(() => {
     const node = element.current;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    if (motion.matches || !("IntersectionObserver" in window) ||
+    if (prefersReducedMotion() || !("IntersectionObserver" in window) ||
       (!trackEntry && node.getBoundingClientRect().top < window.innerHeight)) return;
 
     node.dataset.reveal = "waiting";
@@ -81,8 +85,8 @@ function ProjectIndex() {
   return (
     <section className="project-index shell work-index" id="work" aria-labelledby="work-title">
       <div className="index-heading">
+        <BloomField placement="work" dark />
         <h1 id="work-title">Selected projects</h1>
-        <span className="mono index-count">{indexLabel(featuredProjects.length - 1)} projects <span aria-hidden="true">↘</span></span>
       </div>
       <div className="index-layout">
         <ul className="project-list">
@@ -102,10 +106,11 @@ function ProjectIndex() {
             {featuredProjects.map((project, index) => (
               <img src={project.cover} key={project.slug} alt="" data-preview={index === active} loading={index === 0 ? "eager" : "lazy"} />
             ))}
+            <span className="preview-ink-pass" key={preview.slug} />
           </div>
           <div className="preview-caption" key={preview.slug}>
             <p>{preview.summary}</p>
-            <span className="mono">{preview.year}</span>
+            <span className="meta-label">{preview.year}</span>
           </div>
         </div>
       </div>
@@ -128,6 +133,7 @@ function Footer() {
         <strong>{fullName}</strong>
         <span>{institution}</span>
       </div>
+      <BloomField placement="footer" dark />
       <nav aria-label="Academic links">
         <a href={email}>Email</a>
         <a href="#/about/cv">CV</a>
@@ -141,8 +147,9 @@ function Profile() {
   return (
     <section className="profile shell" aria-labelledby="profile-title">
       <Reveal className="profile-inner">
+        <BloomField placement="profile" />
         <div className="profile-copy">
-          <p className="mono section-label">Research interests</p>
+          <p className="meta-label section-label">Research interests</p>
           <h2 id="profile-title">Material and embodied interaction</h2>
           <p>I study Product Design at Tongji University. My projects ask how materials, touch, and physical environments shape the way people interact with technology.</p>
           <a className="text-link" href="#/about">About my research <span aria-hidden="true">↗</span></a>
@@ -167,7 +174,7 @@ function ProfileGallery() {
 
 function HomePage() {
   return (
-    <main id="main-content" tabIndex={-1}>
+    <main className="route-enter" id="main-content" tabIndex={-1}>
       <ResearchDesk projects={featuredProjects} />
       <Profile />
     </main>
@@ -182,6 +189,7 @@ function AboutPage() {
           <h1>{fullName}</h1>
           <p>I study Product Design at {institution}. My work spans human–computer interaction, programmable materials, and the design of tangible and affective experiences.</p>
           <a className="text-link" href={email}>{emailAddress}</a>
+          <PrintField variant="edge" tone="light" className="about-print" />
         </div>
         <ProfilePortrait />
       </header>
@@ -255,12 +263,15 @@ function ProjectPage({ project }) {
     <main className="project-page route-enter" id="main-content" tabIndex={-1}>
       {exhibitTitle && <ProjectExhibit project={project} title={exhibitTitle} />}
       <section className="case-header shell">
-        <a className="text-link back-link" href="#/work"><span aria-hidden="true">←</span> All projects</a>
-        <p className="mono section-label">{project.eyebrow}</p>
+        <div className="case-masthead">
+          <a className="text-link back-link" href="#/work"><span aria-hidden="true">←</span> All projects</a>
+          <PrintField variant="edge" tone="light" />
+        </div>
+        <p className="meta-label section-label">{project.eyebrow}</p>
         <h1>{project.title}</h1>
         <div className="case-deck">
           <p>{project.summary}</p>
-          {project.year && <span className="mono">{project.year}</span>}
+          {project.year && <span className="meta-label">{project.year}</span>}
         </div>
       </section>
       {!exhibitTitle && <div className="case-cover" data-slug={project.slug}><img src={project.cover} alt="" fetchPriority="high" /></div>}
@@ -269,7 +280,7 @@ function ProjectPage({ project }) {
           <div>
             <h2 id="overview-title">Overview</h2>
             <p>{project.overview}</p>
-            <div className="case-role"><span className="mono">My contribution</span><p>{project.role}</p></div>
+            <div className="case-role"><span className="meta-label">My contribution</span><p>{project.role}</p></div>
             {project.external && <a className="text-link" href={project.external.href} target="_blank" rel="noreferrer">{project.external.label} <span aria-hidden="true">↗</span></a>}
           </div>
           <div className="case-notes">
@@ -282,7 +293,7 @@ function ProjectPage({ project }) {
       <ProjectBoards project={project} />
       <div className="shell case-end">
         <a className="next-project" href={projectLink(next)}>
-          <span className="mono">Next project</span>
+          <span className="meta-label">Next project</span>
           <strong>{next.title}</strong>
           <span className="next-arrow" aria-hidden="true">↗</span>
         </a>

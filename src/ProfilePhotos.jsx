@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { BloomField } from "./BloomField";
+import { prefersReducedMotion } from "./motion-preference";
 
 const photos = [
   {
@@ -50,7 +52,7 @@ export function ProfilePortrait({ loading }) {
 }
 
 function tiltPrint(event) {
-  if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (event.pointerType !== "mouse" || prefersReducedMotion()) return;
   const print = event.currentTarget;
   const bounds = print.getBoundingClientRect();
   const x = (event.clientX - bounds.left) / bounds.width - .5;
@@ -68,6 +70,7 @@ export function ProfilePhotos() {
         if (event.key === "Escape" && selected) setSelected(null);
       }}
     >
+      <BloomField placement="photos" />
       {photos.map(({ id, width, height, caption }, index) => (
         <button
           key={id}
@@ -83,18 +86,20 @@ export function ProfilePhotos() {
           }}
           onClick={() => setSelected((current) => current === id ? null : id)}
         >
-          <span className="profile-print-paper">
-            <img
-              src={`/assets/profile/${id}.webp`}
-              srcSet={`/assets/profile/${id}-small.webp ${width > height ? 320 : 240}w, /assets/profile/${id}.webp ${width}w`}
-              sizes="(max-width: 680px) 40vw, 24vw"
-              alt=""
-              width={width}
-              height={height}
-              loading="lazy"
-            />
+          <span className="profile-print-assembly">
+            <span className="profile-print-paper">
+              <img
+                src={`/assets/profile/${id}.webp`}
+                srcSet={`/assets/profile/${id}-small.webp ${width > height ? 320 : 240}w, /assets/profile/${id}.webp ${width}w`}
+                sizes="(max-width: 680px) 40vw, 24vw"
+                alt=""
+                width={width}
+                height={height}
+                loading="lazy"
+              />
+            </span>
+            <span className="profile-print-caption" aria-hidden="true">{caption}</span>
           </span>
-          <span className="profile-print-caption" aria-hidden="true">{caption}</span>
         </button>
       ))}
     </div>

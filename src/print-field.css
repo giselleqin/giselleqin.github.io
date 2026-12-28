@@ -1,0 +1,86 @@
+.print-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  overflow: hidden;
+}
+
+.print-field--band {
+  background: var(--cobalt);
+  margin-block: 4px clamp(18px, 4vw, 52px);
+}
+
+.print-field-grid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(var(--field-columns), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--field-rows), minmax(0, 1fr));
+  aspect-ratio: var(--field-columns) / var(--field-rows);
+}
+
+.print-field--band .print-field-grid {
+  width: max(100%, 540px);
+  padding-inline: clamp(8px, 2vw, 26px);
+}
+
+.print-field--cluster { width: clamp(65px, 10vw, 150px); }
+.print-field--edge { width: clamp(72px, 12vw, 160px); }
+.print-field--footer .print-field-grid { width: max(100%, 640px); }
+.print-field--footer .print-field-mark { --settle-outset: 22px; }
+.print-field:not(.print-field--band) .print-field-mark { translate: calc(var(--drift) * .35) 0; }
+.print-field:not(.print-field--band) .print-field-ring { border-width: clamp(1px, .27vw, 4px); }
+
+@supports (animation-timeline: view()) {
+  .print-field--band .print-field-grid {
+    animation: print-field-drift linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+  }
+  @keyframes print-field-drift {
+    from { translate: 0 9px; }
+    to { translate: 0 -7px; }
+  }
+}
+
+.print-field-mark {
+  grid-area: var(--row) / var(--column);
+  display: grid;
+  place-items: center;
+  translate: var(--drift) 0;
+}
+
+.print-field[data-visible="true"] .print-field-mark {
+  animation: print-field-settle .66s var(--ease) var(--delay) backwards;
+}
+
+@keyframes print-field-settle {
+  from { opacity: 0; transform: translateY(var(--settle-outset, -26px)) scale(.55); }
+  to { opacity: 1; transform: none; }
+}
+
+.print-field-glyph {
+  display: block;
+  width: var(--size);
+  max-height: 100%;
+  aspect-ratio: 1;
+  background: var(--ink-color);
+}
+
+.print-field-circle,
+.print-field-ring,
+.print-field-dot { border-radius: 50%; }
+
+.print-field-dot { width: calc(var(--size) * .43); }
+
+.print-field-ring {
+  border: clamp(3px, .55vw, 8px) solid var(--ink-color);
+  background: transparent;
+}
+
+.print-field-plus {
+  clip-path: polygon(36% 0, 64% 0, 64% 36%, 100% 36%, 100% 64%, 64% 64%, 64% 100%, 36% 100%, 36% 64%, 0 64%, 0 36%, 36% 36%);
+}
+
+.print-field-stripes {
+  background: repeating-linear-gradient(90deg, var(--ink-color) 0 12%, transparent 12% 23%);
+}
