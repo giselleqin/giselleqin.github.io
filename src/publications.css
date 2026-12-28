@@ -20,7 +20,6 @@
 }
 .publication-image { width: 100%; height: auto; }
 .publication-venue { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; }
-.publication-note { margin: 14px 0 0; color: var(--muted); font-size: .87rem; }
 .publication-venue strong { color: var(--cobalt); font-family: var(--display); font-size: clamp(1.55rem, 2.6vw, 2.3rem); font-weight: 750; line-height: 1; letter-spacing: -.045em; }
 .publication-venue span { color: var(--muted); font-size: .94rem; }
 .publication h3 { max-width: 40ch; margin: 0; font-size: clamp(1.15rem, 1.8vw, 1.5rem); font-weight: 650; line-height: 1.25; letter-spacing: -.02em; text-wrap: balance; }

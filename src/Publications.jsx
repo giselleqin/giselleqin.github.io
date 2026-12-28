@@ -33,7 +33,6 @@ export function Publications() {
                   <React.Fragment key={author}>
                     {index > 0 && ", "}
                     {author === me ? <b>{author}</b> : author}
-                    {index < item.equalContribution && "*"}
                   </React.Fragment>
                 ))}
               </p>
@@ -47,7 +46,6 @@ export function Publications() {
           </li>
         ))}
       </ol>
-      <p className="publication-note">* Equal contribution</p>
     </section>
   );
 }
