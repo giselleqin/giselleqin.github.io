@@ -139,7 +139,7 @@ export function BloomField({ placement, dark }) {
       frame = 0;
       const elapsed = lastTime ? Math.min(time - lastTime, 48) : 16;
       lastTime = time;
-      const reducedMotion = prefersReducedMotion();
+      const reducedMotion = prefersReducedMotion({ allowProductionPreview: true });
       if (reducedMotion) cells.clear();
       if (pointer) stamp(pointer);
 
@@ -214,7 +214,7 @@ export function BloomField({ placement, dark }) {
       if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
       const bounds = canvas.getBoundingClientRect();
       const next = { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
-      if (pointer && !prefersReducedMotion()) {
+      if (pointer && !prefersReducedMotion({ allowProductionPreview: true })) {
         const dx = next.x - pointer.x;
         const dy = next.y - pointer.y;
         const steps = Math.ceil(Math.hypot(dx, dy) / spacing);
